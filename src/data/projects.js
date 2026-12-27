@@ -46,7 +46,7 @@ export const projects = [
       "Aurex is an Android music streaming application that lets you stream music online, download tracks for offline listening, explore trending songs, and create custom Joint Rooms to connect multiple devices for a shared listening experience.",
     category: "Android",
     technologies: ["Android", "Java"],
-    thumbnail: "",
+    thumbnail: "public/projects/aurex-music-app.png",
     screenshots: [],
     github: "",
     // Opens the dedicated Aurex landing & download page within this portfolio
