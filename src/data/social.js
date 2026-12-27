@@ -17,6 +17,6 @@ export const social = {
     { id: "github",    label: "GitHub",    url: "https://github.com/ashishmauryapoma",             icon: "github" },
     { id: "linkedin",  label: "LinkedIn",  url: "https://www.linkedin.com/in/ashishmauryapoma",    icon: "linkedin" },
     { id: "instagram", label: "Instagram", url: "https://www.instagram.com/ashishmauryapoma/",     icon: "instagram" },
-    { id: "twitter",   label: "X",         url: "https://x.com/ashishmauryapoma",                  icon: "twitter" },
+    { id: "twitter",   label: "X",         url: "https://x.com/ashishmauryapom",                  icon: "twitter" },
   ],
 };
