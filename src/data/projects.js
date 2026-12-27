@@ -16,7 +16,7 @@ export const projects = [
     technologies: ["Python", "Telegram Bot API", "Google Sheets API"],
     thumbnail: "",
     screenshots: [],
-    github: "",
+    github: "https://github.com/ashishmauryapoma/finance_bot",
     demo: "",
     status: "Completed",
     featured: true,

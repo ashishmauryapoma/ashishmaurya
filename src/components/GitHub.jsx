@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, GitFork, Star, Users, BookOpen } from "lucide-react";
+import { ExternalLink, GitFork, Star, BookOpen } from "lucide-react";
 import { useGithubData } from "../hooks/useGithubData.js";
 import { useMotion } from "../hooks/useMotion.js";
 import { getSocialIcon } from "../utils/BrandIcons.jsx";
@@ -55,15 +55,15 @@ export default function GitHub() {
         {!username && (
           <motion.div {...reveal()}>
             <Fallback
-              reason="Add your GitHub username in src/data/social.js to show your repositories, followers and contribution graph here."
+              reason="Add your GitHub username in src/data/social.js to show your repositories and contribution graph here."
               url=""
             />
           </motion.div>
         )}
 
         {username && status === "loading" && (
-          <div className="grid gap-4 sm:grid-cols-3" aria-busy="true" aria-label="Loading GitHub data">
-            {[0, 1, 2].map((i) => (
+          <div className="grid gap-4 sm:grid-cols-2" aria-busy="true" aria-label="Loading GitHub data">
+            {[0, 1].map((i) => (
               <div key={i} className="card h-24 animate-pulse" />
             ))}
           </div>
@@ -79,9 +79,9 @@ export default function GitHub() {
 
         {username && status === "ready" && user && (
           <div className="space-y-8">
-            <motion.div {...reveal()} className="grid gap-4 sm:grid-cols-3">
+            {/* Stats row: public repo count + profile link (followers removed) */}
+            <motion.div {...reveal()} className="grid gap-4 sm:grid-cols-2">
               <Stat icon={BookOpen} label="Public repositories" value={user.publicRepos} />
-              <Stat icon={Users} label="Followers" value={user.followers} />
               <a
                 href={profileUrl}
                 target="_blank"
@@ -110,9 +110,12 @@ export default function GitHub() {
               </motion.div>
             )}
 
+            {/* Repository highlights — only repos matching projects.js github URLs */}
             {repos.length > 0 && (
               <div>
-                <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">Repository highlights</h3>
+                <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                  Repository highlights
+                </h3>
                 <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {repos.map((r, i) => (
                     <motion.li key={r.id} {...reveal(i * 0.04)} whileHover={hover ? { y: -4 } : undefined}>
@@ -140,6 +143,19 @@ export default function GitHub() {
                   ))}
                 </ul>
               </div>
+            )}
+
+            {/* Clean empty state when no project repos are available yet */}
+            {repos.length === 0 && (
+              <motion.div {...reveal(0.08)}>
+                <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                  Repository highlights
+                </h3>
+                <p className="rounded-xl border border-dashed border-white/15 p-6 font-mono text-xs leading-relaxed text-muted">
+                  Add a <span className="text-accent">github</span> URL to each project in{" "}
+                  <span className="text-accent">src/data/projects.js</span> to display repository cards here.
+                </p>
+              </motion.div>
             )}
           </div>
         )}
