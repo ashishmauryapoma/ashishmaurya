@@ -1,68 +1,88 @@
 // ============================================================================
 // projects.js — your projects.
-//
-// The entries below are clearly marked PLACEHOLDERS (isPlaceholder: true).
-// They show how the cards look. Replace them with real projects, or delete
-// them. Placeholder cards display a "Placeholder" badge until you remove
-// `isPlaceholder`.
-//
-// Project format:
-//   id            REQUIRED unique string (used in the URL hash, e.g. #project-my-app)
-//   name          REQUIRED
-//   description   REQUIRED (short summary for the card)
-//   details       OPTIONAL longer text shown in the details modal
-//   category      OPTIONAL used for the filter chips, e.g. "Web", "AI", "Tools"
-//   technologies  OPTIONAL array of strings, also used for filters
-//   thumbnail     OPTIONAL image path, e.g. "/projects/my-app.png" (in public/projects/)
-//   screenshots   OPTIONAL array of image paths for the details modal
-//   github        OPTIONAL repository URL
-//   demo          OPTIONAL live demo URL
-//   status        OPTIONAL "Completed" | "In Progress" | "Planned" | "Archived"
-//   featured      OPTIONAL true = larger card at the top
 // ============================================================================
 
 export const projectsIntro = "A selection of things I have built.";
 
 export const projects = [
   {
-    id: "placeholder-featured",
-    isPlaceholder: true,
-    name: "Your Featured Project",
+    id: "finance-assistant-bot",
+    name: "Finance Assistant Telegram Bot",
     description:
-      "TODO: Describe your most important project here — what it does and why you built it.",
+      "A Telegram bot for tracking personal finances — log income and expenses, manage transactions, and get summaries via Google Sheets.",
     details:
-      "TODO: Add a longer write-up for the details window: the problem, your approach, what you learned.",
-    category: "Web",
-    technologies: [],
+      "A Telegram-based financial tracking application that lets users record income and expenses through simple chat commands. Transaction data is stored and managed via Google Sheets integration, enabling financial summaries and history retrieval without a dedicated database setup.",
+    category: "Automation",
+    technologies: ["Python", "Telegram Bot API", "Google Sheets API"],
     thumbnail: "",
     screenshots: [],
     github: "",
     demo: "",
-    status: "Planned",
+    status: "Completed",
     featured: true,
   },
   {
-    id: "placeholder-two",
-    isPlaceholder: true,
-    name: "Project Name",
-    description: "TODO: One or two sentences about this project.",
-    category: "Web",
-    technologies: [],
+    id: "jarvis-ai-assistant",
+    name: "Jarvis AI Assistant",
+    description:
+      "An AI-powered desktop assistant capable of browser automation and intelligent task execution.",
+    details:
+      "An AI-powered assistant focused on browser automation and intelligent task execution. Jarvis responds to user commands and performs tasks autonomously, reducing manual interaction for repetitive workflows.",
+    category: "AI",
+    technologies: ["Python", "AI / LLM Integration", "Browser Automation"],
+    thumbnail: "",
+    screenshots: [],
     github: "",
     demo: "",
-    status: "Planned",
+    status: "In Progress",
     featured: false,
   },
   {
-    id: "placeholder-three",
-    isPlaceholder: true,
-    name: "Another Project",
-    description: "TODO: One or two sentences about this project.",
-    category: "Tools",
-    technologies: [],
+    id: "aurex-music-app",
+    name: "Aurex Music App",
+    description:
+      "A music application for browsing and playing tracks with a clean, modern interface.",
+    details:
+      "Aurex is a music application built to provide a smooth track browsing and playback experience. Designed with a modern UI, it focuses on simplicity and usability for everyday listening.",
+    category: "Web",
+    technologies: ["JavaScript", "HTML", "CSS"],
+    thumbnail: "",
+    screenshots: [],
     github: "",
     demo: "",
-    status: "Planned",
+    status: "Completed",
+    featured: false,
+  },
+  {
+    id: "fitness-coach-bot",
+    name: "Fitness Coach Telegram Bot",
+    description:
+      "A Telegram bot that delivers personalised fitness guidance, workout plans, and progress tracking through chat.",
+    details:
+      "A Telegram-based fitness assistant that provides personalised workout recommendations and helps users track their fitness progress through conversational interactions. Designed to make consistent fitness guidance accessible via a familiar messaging interface.",
+    category: "Automation",
+    technologies: ["Python", "Telegram Bot API"],
+    thumbnail: "",
+    screenshots: [],
+    github: "",
+    demo: "",
+    status: "Completed",
+    featured: false,
+  },
+  {
+    id: "docvault",
+    name: "DocVault",
+    description:
+      "A document management tool for securely storing, organising, and retrieving important files.",
+    details:
+      "DocVault is a document management application designed for secure storage and organised retrieval of important files. It provides a structured way to manage documents without relying on third-party cloud services.",
+    category: "Tools",
+    technologies: ["Python"],
+    thumbnail: "",
+    screenshots: [],
+    github: "",
+    demo: "",
+    status: "Completed",
     featured: false,
   },
 ];

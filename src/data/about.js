@@ -6,36 +6,35 @@
 export const about = {
   heading: "About Me",
 
-  // Paragraphs of your personal introduction.
   introduction: [
-    "Hey! I'm Ashish, a developer passionate about building smart applications, exploring AI, and automating everyday tasks.",
-    "I enjoy turning ideas into practical solutions through programming, API integrations, and AI-powered technologies. I'm a self-driven learner who loves experimenting, solving problems, and building things that make a difference.",
+    "Hey! I'm Ashish Maurya, a student passionate about software development, programming, and building practical digital solutions.",
+    "I enjoy turning ideas into reality through code, exploring AI-powered technologies, integrating APIs, and automating everyday tasks. I'm always experimenting with new technologies and improving my ability to solve real-world problems.",
   ],
 
-  // Developer journey milestones.
   journey: [
     {
       period: "Present",
       title: "Building & Exploring",
       description:
-        "Developing practical projects while exploring AI, automation, software development, and emerging technologies.",
+        "Developing personal projects while exploring software development, AI integration, automation, and emerging technologies.",
     },
   ],
 
   interests: [
-    "Artificial Intelligence",
     "Software Development",
-    "Python & Web Development",
-    "AI Agents & Automation",
-    "API Integration",
+    "Artificial Intelligence",
+    "Python Programming",
+    "AI & LLM Integration",
+    "Automation",
+    "API Development",
     "Problem Solving",
   ],
 
   learningGoals: [
-    "Advanced AI & Agent Development",
-    "Full-Stack Development",
-    "Scalable Software Architecture",
-    "Open-Source Contribution",
+    "Advanced Software Development",
+    "AI Agents & Intelligent Systems",
+    "Scalable Application Development",
+    "Exploring Emerging Technologies",
   ],
 
   achievements: [],

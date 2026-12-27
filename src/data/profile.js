@@ -1,27 +1,24 @@
 // ============================================================================
 // profile.js — core identity shown in the Hero, footer and terminal.
-// Fields marked REQUIRED should be replaced with your real details.
-// Anything still containing "TODO" is a placeholder.
 // ============================================================================
 
 export const profile = {
-  name: "Ashish", // REQUIRED — first name shown in the hero ("ASHISH.")
-  fullName: "TODO: Your Full Name", // REQUIRED — used in footer / SEO
+  name: "Ashish",             // first name shown in the hero ("ASHISH.")
+  fullName: "Ashish Maurya",  // used in footer / SEO
   greeting: "HELLO, I'M",
-  title: "Developer & Programmer", // REQUIRED — professional title
-  tagline:
-    "Building digital experiences through code, creativity, and technology.", // REQUIRED — short intro
-  location: "", // OPTIONAL — e.g. "City, Country" (hidden when empty)
-  email: "", // REQUIRED — e.g. "you@example.com" (hidden when empty)
+  title: "Student",           // professional title
+  tagline: "Turning Ideas Into Reality Through Code",
+  location: "India",
+  email: "ashishmauryapoma@gmail.com",
   availability: {
-    show: true,
-    available: true, // true = green dot, false = grey dot
+    show: false,              // hidden per user request
+    available: false,
     text: "Available for opportunities",
     unavailableText: "Currently not available",
   },
   resume: {
-    path: "/resume/resume.pdf", // file lives in public/resume/
-    downloadName: "Ashish-Resume.pdf",
-    enabled: true,
+    path: "/resume/resume.pdf",
+    downloadName: "Ashish-Maurya-Resume.pdf",
+    enabled: false,           // disabled until a real resume is provided
   },
 };

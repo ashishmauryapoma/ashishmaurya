@@ -10,14 +10,13 @@
 
 export const social = {
   github: {
-    username: "", // REQUIRED for the GitHub section, e.g. "octocat"
-    profileUrl: "", // OPTIONAL — defaults to https://github.com/<username>
+    username: "ashishmauryapoma",
+    profileUrl: "https://github.com/ashishmauryapoma",
   },
   links: [
-    { id: "github", label: "GitHub", url: "", icon: "github" },
-    { id: "linkedin", label: "LinkedIn", url: "", icon: "linkedin" },
-    { id: "instagram", label: "Instagram", url: "", icon: "instagram" }, // optional
-    { id: "twitter", label: "X / Twitter", url: "", icon: "twitter" }, // optional
-    // { id: "youtube", label: "YouTube", url: "https://youtube.com/@you", icon: "youtube" },
+    { id: "github",    label: "GitHub",    url: "https://github.com/ashishmauryapoma",             icon: "github" },
+    { id: "linkedin",  label: "LinkedIn",  url: "https://www.linkedin.com/in/ashishmauryapoma",    icon: "linkedin" },
+    { id: "instagram", label: "Instagram", url: "https://www.instagram.com/ashishmauryapoma/",     icon: "instagram" },
+    { id: "twitter",   label: "X",         url: "https://x.com/ashishmauryapoma",                  icon: "twitter" },
   ],
 };

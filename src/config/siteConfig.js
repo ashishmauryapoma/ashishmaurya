@@ -3,9 +3,9 @@
 // ============================================================================
 
 export const siteConfig = {
-  title: "ASHISH.DEV — Developer & Programmer",
+  title: "Ashish Maurya | Student & Developer",
   description:
-    "Portfolio of Ashish — developer & programmer building digital experiences through code, creativity, and technology.", // TODO: edit (also update index.html meta tags)
+    "Explore the portfolio of Ashish Maurya — a student passionate about software development, AI integration, programming, and automation.",
   logo: {
     text: "ASHISH",
     suffix: ".DEV", // rendered in the accent color
@@ -19,7 +19,7 @@ export const siteConfig = {
     about: true,
     skills: true,
     projects: true,
-    education: true,
+    education: false, // hidden — no education data to display yet
     github: true,
     contact: true,
   },
