@@ -333,14 +333,11 @@ function Hero({ onDownload }) {
 
 // ─── Phone Mockup ─────────────────────────────────────────────────────────────
 function PhoneMockup({ src, alt }) {
+  const [failed, setFailed] = useState(false);
+  const showImage = src && !failed;
+
   return (
-    <div
-      style={{
-        position: "relative",
-        width: 220,
-        flexShrink: 0,
-      }}
-    >
+    <div style={{ position: "relative", width: 220, flexShrink: 0 }}>
       {/* Phone frame */}
       <div
         style={{
@@ -354,13 +351,23 @@ function PhoneMockup({ src, alt }) {
           alignItems: "center",
           justifyContent: "center",
         }}
-        aria-hidden={!src}
       >
-        {src ? (
-          <img src={src} alt={alt} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        {showImage ? (
+          <img
+            src={src}
+            alt={alt}
+            onError={() => setFailed(true)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              display: "block",
+            }}
+          />
         ) : (
-          /* Placeholder illustration */
+          /* Clean placeholder — no broken image icon */
           <div
+            aria-hidden="true"
             style={{
               width: "100%",
               height: "100%",
@@ -387,42 +394,18 @@ function PhoneMockup({ src, alt }) {
               <Music size={28} color="#fff" />
             </div>
             <div style={{ textAlign: "center" }}>
-              <div
-                style={{
-                  height: 8,
-                  width: 90,
-                  borderRadius: 4,
-                  background: "rgba(139,92,246,0.3)",
-                  margin: "0 auto 0.5rem",
-                }}
-              />
-              <div
-                style={{
-                  height: 6,
-                  width: 60,
-                  borderRadius: 4,
-                  background: "rgba(255,255,255,0.08)",
-                  margin: "0 auto",
-                }}
-              />
+              <div style={{ height: 8, width: 90, borderRadius: 4, background: "rgba(139,92,246,0.3)", margin: "0 auto 0.5rem" }} />
+              <div style={{ height: 6, width: 60, borderRadius: 4, background: "rgba(255,255,255,0.08)", margin: "0 auto" }} />
             </div>
-            {/* Fake track list lines */}
             {[80, 65, 72].map((w, i) => (
-              <div
-                key={i}
-                style={{
-                  height: 6,
-                  width: `${w}%`,
-                  borderRadius: 3,
-                  background: "rgba(255,255,255,0.07)",
-                }}
-              />
+              <div key={i} style={{ height: 6, width: `${w}%`, borderRadius: 3, background: "rgba(255,255,255,0.07)" }} />
             ))}
           </div>
         )}
       </div>
       {/* Notch */}
       <div
+        aria-hidden="true"
         style={{
           position: "absolute",
           top: 10,
@@ -434,7 +417,6 @@ function PhoneMockup({ src, alt }) {
           background: A.dark,
           zIndex: 2,
         }}
-        aria-hidden="true"
       />
     </div>
   );

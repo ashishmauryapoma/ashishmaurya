@@ -32,13 +32,11 @@ export const aurexConfig = {
     minAndroid: "Android 8.0+",
   },
 
-  // Add screenshot paths once images are placed in public/projects/aurex/
-  // Example: "/projects/aurex/screen-home.png"
   screenshots: [
-  "/projects/aurex/screen-home.png",
-  "/projects/aurex/screen-library.png",
-  "/projects/aurex/screen-rooms.png",
-],
+    "/projects/aurex/screen-home.jpg",
+    "/projects/aurex/screen-library.jpg",
+    "/projects/aurex/screen-rooms.jpg",
+  ],
 
   // icon keys: radio | download | users | trending | compass | music
   features: [
