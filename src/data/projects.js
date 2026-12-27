@@ -14,7 +14,7 @@ export const projects = [
       "A Telegram-based financial tracking application that lets users record income and expenses through simple chat commands. Transaction data is stored and managed via Google Sheets integration, enabling financial summaries and history retrieval without a dedicated database setup.",
     category: "Automation",
     technologies: ["Python", "Telegram Bot API", "Google Sheets API"],
-    thumbnail: "",
+    thumbnail: "/projects/finance-assistant-bot.png",
     screenshots: [],
     github: "https://github.com/ashishmauryapoma/finance_bot",
     demo: "",
