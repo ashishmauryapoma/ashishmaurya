@@ -42,7 +42,7 @@ function Thumbnail({ project, className }) {
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      className={cn("object-cover", className)}
+      className={cn("object-contain", className)}
     />
   );
 }
@@ -131,7 +131,7 @@ function ProjectCard({ project, onOpen, featured }) {
       <div className={cn("relative overflow-hidden", featured ? "lg:w-1/2" : "")}>
         <Thumbnail
           project={project}
-          className={cn("w-full transition duration-500 group-hover:scale-105", featured ? "h-56 lg:h-full lg:min-h-[18rem]" : "h-44")}
+          className={cn("w-full transition duration-500 group-hover:scale-105", featured ? "h-56 lg:h-auto lg:min-h-0" : "h-44")}
         />
         {project.featured && (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-bg/80 px-2.5 py-1 font-mono text-[11px] text-accent backdrop-blur">
