@@ -4,15 +4,39 @@
 // ============================================================================
 
 export const about = {
-  heading: "About me",
+  heading: "About Me",
+
   // Paragraphs of your personal introduction.
   introduction: [
-    "TODO: Write a short personal introduction here. Who are you and what do you care about as a developer?",
+    "Hey! I'm Ashish, a developer passionate about building smart applications, exploring AI, and automating everyday tasks.",
+    "I enjoy turning ideas into practical solutions through programming, API integrations, and AI-powered technologies. I'm a self-driven learner who loves experimenting, solving problems, and building things that make a difference.",
   ],
-  // Your developer journey, as a short list of milestones.
-  // Example: { period: "2023", title: "Wrote my first program", description: "..." }
-  journey: [],
-  interests: [], // Example: ["Web development", "Open source"]
-  learningGoals: [], // Example: ["Learn Rust", "Ship a full-stack app"]
-  achievements: [], // Example: [{ title: "Won XYZ hackathon", year: "2025" }]. Only real ones!
+
+  // Developer journey milestones.
+  journey: [
+    {
+      period: "Present",
+      title: "Building & Exploring",
+      description:
+        "Developing practical projects while exploring AI, automation, software development, and emerging technologies.",
+    },
+  ],
+
+  interests: [
+    "Artificial Intelligence",
+    "Software Development",
+    "Python & Web Development",
+    "AI Agents & Automation",
+    "API Integration",
+    "Problem Solving",
+  ],
+
+  learningGoals: [
+    "Advanced AI & Agent Development",
+    "Full-Stack Development",
+    "Scalable Software Architecture",
+    "Open-Source Contribution",
+  ],
+
+  achievements: [],
 };
