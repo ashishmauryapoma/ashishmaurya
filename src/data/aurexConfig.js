@@ -34,7 +34,11 @@ export const aurexConfig = {
 
   // Add screenshot paths once images are placed in public/projects/aurex/
   // Example: "/projects/aurex/screen-home.png"
-  screenshots: [],
+  screenshots: [
+  "/projects/aurex/screen-home.png",
+  "/projects/aurex/screen-library.png",
+  "/projects/aurex/screen-rooms.png",
+],
 
   // icon keys: radio | download | users | trending | compass | music
   features: [
