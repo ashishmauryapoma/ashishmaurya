@@ -77,7 +77,8 @@ export default function Contact() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(values),
       });
-      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      if (!res.ok || data.errors) throw new Error("Request failed");
       setStatus("sent");
       setValues(EMPTY);
     } catch {
