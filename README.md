@@ -27,13 +27,22 @@ npm run preview    # serves dist/ at http://localhost:4173
 ## Project structure
 ```
 ashish-portfolio/
-├── public/              favicon.svg, resume/resume.pdf, images/, projects/, videos/
+├── public/
+│   ├── favicon.svg
+│   ├── downloads/       aurex.apk goes here
+│   ├── images/
+│   ├── projects/        project thumbnails + aurex/ screenshots subfolder
+│   ├── resume/
+│   └── videos/
 ├── src/
 │   ├── components/      Navbar, Hero, About, Skills, Projects, Education, GitHub,
 │   │                    Contact, Footer, Terminal, Background, SectionHeader
-│   ├── data/            profile, about, skills, projects, education, social, navigation  ← edit these
-│   ├── config/          siteConfig, themeConfig, animationConfig, backgroundConfig       ← and these
-│   ├── hooks/           useMotion, useActiveSection, useScrolled, useGithubData
+│   ├── pages/           AurexPage.jsx  ← dedicated Aurex landing page
+│   ├── data/            profile, about, skills, projects, education, social,
+│   │                    navigation, aurexConfig  ← edit these
+│   ├── config/          siteConfig, themeConfig, animationConfig, backgroundConfig
+│   ├── hooks/           useMotion, useActiveSection, useScrolled, useGithubData,
+│   │                    useRoute
 │   ├── utils/           helpers, applyTheme, BrandIcons
 │   ├── styles/index.css
 │   ├── App.jsx
@@ -80,6 +89,44 @@ vercel --prod   # production
 ```
 
 After deploying, set your real URL and OG image in `index.html`.
+
+## Aurex App page (`/aurex`)
+
+The portfolio includes a dedicated landing and download page for the Aurex Android music app, accessible at `/aurex`.
+
+All Aurex content is controlled from one file: **`src/data/aurexConfig.js`**.
+
+### Place the APK
+1. Copy `aurex.apk` into `public/downloads/`.
+2. In `aurexConfig.js`, set `download.available: true` and confirm `download.size` and `download.releaseDate`.
+3. Rebuild and deploy.
+
+### Replace an older APK
+Drop the new file at `public/downloads/aurex.apk` (same name). Update `version`, `size`, and `releaseDate` in `aurexConfig.js`.
+
+### Update the version number
+Edit `version` and `download.releaseDate` in `aurexConfig.js`. The version appears in the hero badge, the download card, and the footer.
+
+### Add screenshots
+1. Place screenshots in `public/projects/aurex/` (e.g. `screen-home.png`).
+2. Add their paths to the `screenshots` array in `aurexConfig.js`:
+   ```js
+   screenshots: [
+     "/projects/aurex/screen-home.png",
+     "/projects/aurex/screen-library.png",
+   ],
+   ```
+
+### Enable or disable downloads
+- **Enable:** set `download.available: true` in `aurexConfig.js`. The APK must exist at `download.path`.
+- **Disable:** set `download.available: false`. The page shows a "Coming Soon" state.
+
+### Navigate to the page
+- From the portfolio: click the **Explore** button on the Aurex project card.
+- Direct URL: `https://ashishmauryapoma.vercel.app/aurex`
+
+### Deploy changes
+Push to your main branch — Vercel redeploys automatically. The `/aurex` rewrite in `vercel.json` ensures direct URL navigation works.
 
 ## Accessibility & performance notes
 - Respects `prefers-reduced-motion` (animations off, hero video paused).

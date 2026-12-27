@@ -9,12 +9,27 @@ import Education from "./components/Education.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import { siteConfig } from "./config/siteConfig.js";
+import { useRoute } from "./hooks/useRoute.js";
 
 // GitHub section talks to an external API, so load it lazily.
 const GitHub = lazy(() => import("./components/GitHub.jsx"));
+// Aurex page is a fully independent visual experience — load it lazily.
+const AurexPage = lazy(() => import("./pages/AurexPage.jsx"));
 
 export default function App() {
   const { sections } = siteConfig;
+  const { pathname, navigate } = useRoute();
+
+  // ── /aurex route ────────────────────────────────────────────────────────────
+  if (pathname === "/aurex") {
+    return (
+      <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0D0A14" }} />}>
+        <AurexPage onBack={() => navigate("/")} />
+      </Suspense>
+    );
+  }
+
+  // ── Default portfolio route (/) ─────────────────────────────────────────────
   return (
     <div className="relative min-h-screen">
       <a

@@ -7,6 +7,13 @@ import { getSocialIcon } from "../utils/BrandIcons.jsx";
 import { cn, hasText } from "../utils/helpers.js";
 import SectionHeader from "./SectionHeader.jsx";
 
+// Navigate to an internal path using the same pushState mechanism as useRoute.
+function navigateInternal(path) {
+  window.history.pushState(null, "", path);
+  window.dispatchEvent(new PopStateEvent("popstate"));
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
 const STATUS_STYLES = {
   completed: "text-accent border-accent/40 bg-accent/10",
   "in progress": "text-accent2 border-accent2/40 bg-accent2/10",
@@ -43,6 +50,10 @@ function Thumbnail({ project, className }) {
 function LinkButtons({ project, size = "sm" }) {
   const GitHubIcon = getSocialIcon("github");
   const base = size === "sm" ? "h-9 w-9" : "h-11 px-4 gap-2";
+
+  // Detect internal paths (start with "/") so they use client-side navigation.
+  const demoIsInternal = hasText(project.demo) && project.demo.startsWith("/");
+
   return (
     <div className="flex items-center gap-2">
       {hasText(project.github) && (
@@ -59,17 +70,29 @@ function LinkButtons({ project, size = "sm" }) {
         </a>
       )}
       {hasText(project.demo) && (
-        <a
-          href={project.demo}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${project.name} live demo`}
-          onClick={(e) => e.stopPropagation()}
-          className={cn("glass inline-flex items-center justify-center rounded-lg text-muted transition hover:border-accent/50 hover:text-accent", base)}
-        >
-          <ExternalLink size={16} />
-          {size !== "sm" && <span className="text-sm">Live demo</span>}
-        </a>
+        demoIsInternal ? (
+          <button
+            type="button"
+            aria-label={`Explore ${project.name}`}
+            onClick={(e) => { e.stopPropagation(); navigateInternal(project.demo); }}
+            className={cn("glass inline-flex items-center justify-center rounded-lg text-muted transition hover:border-accent/50 hover:text-accent", base)}
+          >
+            <ExternalLink size={16} />
+            {size !== "sm" && <span className="text-sm">Explore</span>}
+          </button>
+        ) : (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.name} live demo`}
+            onClick={(e) => e.stopPropagation()}
+            className={cn("glass inline-flex items-center justify-center rounded-lg text-muted transition hover:border-accent/50 hover:text-accent", base)}
+          >
+            <ExternalLink size={16} />
+            {size !== "sm" && <span className="text-sm">Live demo</span>}
+          </a>
+        )
       )}
     </div>
   );

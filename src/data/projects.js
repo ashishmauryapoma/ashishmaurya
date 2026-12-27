@@ -41,15 +41,16 @@ export const projects = [
     id: "aurex-music-app",
     name: "Aurex Music App",
     description:
-      "A music application for browsing and playing tracks with a clean, modern interface.",
+      "A clean, fast Android music player built for uninterrupted listening with a minimal, distraction-free interface.",
     details:
-      "Aurex is a music application built to provide a smooth track browsing and playback experience. Designed with a modern UI, it focuses on simplicity and usability for everyday listening.",
-    category: "Web",
-    technologies: ["JavaScript", "HTML", "CSS"],
+      "Aurex is an Android music player that prioritises simplicity and speed. It provides a clean playback interface, local music library browsing, and a modern dark UI designed for comfortable listening sessions.",
+    category: "Android",
+    technologies: ["Android", "Java"],
     thumbnail: "",
     screenshots: [],
     github: "",
-    demo: "",
+    // Opens the dedicated Aurex landing & download page within this portfolio
+    demo: "/aurex",
     status: "Completed",
     featured: false,
   },
