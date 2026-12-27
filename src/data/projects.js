@@ -19,7 +19,7 @@ export const projects = [
     github: "https://github.com/ashishmauryapoma/finance_bot",
     demo: "",
     status: "Completed",
-    featured: true,
+    featured: false,
   },
   {
     id: "jarvis-ai-assistant",
