@@ -32,11 +32,12 @@ export const aurexConfig = {
     minAndroid: "Android 8.0+",
   },
 
-  screenshots: [
-    "/projects/aurex/screen-home.jpg",
-    "/projects/aurex/screen-library.jpg",
-    "/projects/aurex/screen-rooms.jpg",
-  ],
+  screenshots: screenshots: [
+  "/projects/aurex/screen-home.webp",
+  "/projects/aurex/screen-library.webp",
+  "/projects/aurex/screen-rooms.webp",
+],
+
 
   // icon keys: radio | download | users | trending | compass | music
   features: [
