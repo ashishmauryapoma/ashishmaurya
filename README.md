@@ -96,18 +96,43 @@ The portfolio includes a dedicated landing and download page for the Aurex Andro
 
 All Aurex content is controlled from one file: **`src/data/aurexConfig.js`**.
 
-### Place the APK
-1. Copy `aurex.apk` into `public/downloads/`.
-2. In `aurexConfig.js`, set `download.available: true` and confirm `download.size` and `download.releaseDate`.
-3. Rebuild and deploy.
+### APK hosting
 
-### Replace an older APK
-Drop the new file at `public/downloads/aurex.apk` (same name). Update `version`, `size`, and `releaseDate` in `aurexConfig.js`.
+The APK is hosted on **GitHub Releases**, not inside this repository. The download URL is:
 
-### Update the version number
-Edit `version` and `download.releaseDate` in `aurexConfig.js`. The version appears in the hero badge, the download card, and the footer.
+```
+https://github.com/ashishmauryapoma/ashishmaurya/releases/download/v1.0.0/Aurex.apk
+```
+
+This is set in `aurexConfig.download.path`. Do not place the APK inside `public/downloads/`.
+
+### Publish a new Aurex version
+
+1. Build the new APK.
+2. Create a new GitHub Release (e.g. `v1.1.0`) and upload the APK as a release asset named `Aurex.apk`.
+3. Copy the new asset download URL from the GitHub Release.
+4. In `src/data/aurexConfig.js`, update:
+   ```js
+   download: {
+     available: true,
+     path: "https://github.com/ashishmauryapoma/ashishmaurya/releases/download/v1.1.0/Aurex.apk",
+     version: "1.1.0",
+     size: "~XX MB",
+     releaseDate: "DD Mon YYYY",
+   }
+   ```
+5. Push to main — Vercel redeploys automatically.
+
+### Update the download URL
+
+Edit `download.path` in `src/data/aurexConfig.js` and push.
+
+### Update version, size, and release date
+
+Edit `version`, `download.size`, and `download.releaseDate` in `src/data/aurexConfig.js`.
 
 ### Add screenshots
+
 1. Place screenshots in `public/projects/aurex/` (e.g. `screen-home.png`).
 2. Add their paths to the `screenshots` array in `aurexConfig.js`:
    ```js
@@ -118,14 +143,17 @@ Edit `version` and `download.releaseDate` in `aurexConfig.js`. The version appea
    ```
 
 ### Enable or disable downloads
-- **Enable:** set `download.available: true` in `aurexConfig.js`. The APK must exist at `download.path`.
-- **Disable:** set `download.available: false`. The page shows a "Coming Soon" state.
+
+- **Enable:** `download.available: true` — shows the Download APK button.
+- **Disable:** `download.available: false` — shows a "Coming Soon" state.
 
 ### Navigate to the page
+
 - From the portfolio: click the **Explore** button on the Aurex project card.
 - Direct URL: `https://ashishmauryapoma.vercel.app/aurex`
 
 ### Deploy changes
+
 Push to your main branch — Vercel redeploys automatically. The `/aurex` rewrite in `vercel.json` ensures direct URL navigation works.
 
 ## Accessibility & performance notes

@@ -221,7 +221,8 @@ function Hero({ onDownload }) {
           {download.available ? (
             <a
               href={download.path}
-              download={download.filename}
+              target="_blank"
+              rel="noopener noreferrer"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -697,7 +698,8 @@ function DownloadSection() {
             <>
               <a
                 href={download.path}
-                download={download.filename}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -726,8 +728,18 @@ function DownloadSection() {
                   lineHeight: 1.6,
                 }}
               >
-                This APK is distributed outside the Google Play Store. You will need to enable{" "}
-                <strong style={{ color: "#64748B" }}>Install from unknown sources</strong> in your Android settings.
+                Hosted on{" "}
+                <a
+                  href="https://github.com/ashishmauryapoma/ashishmaurya/releases/tag/v1.0.0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "#64748B", textUnderlineOffset: 3, textDecoration: "underline" }}
+                >
+                  GitHub Releases
+                </a>
+                . Distributed outside the Google Play Store — you will need to enable{" "}
+                <strong style={{ color: "#64748B" }}>Install from unknown sources</strong> in your
+                Android settings before installing.
               </p>
             </>
           ) : (
