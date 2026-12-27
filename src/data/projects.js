@@ -22,6 +22,22 @@ export const projects = [
     featured: false,
   },
   {
+    id: "aurex-music-app",
+    name: "Aurex Music App",
+    description:
+      "An online music streaming app — stream music, download tracks for offline listening, explore trending songs, and create Joint Rooms for a shared experience.",
+    details:
+      "Aurex is an Android music streaming application that lets you stream music online, download tracks for offline listening, explore trending songs, and create custom Joint Rooms to connect multiple devices for a shared listening experience.",
+    category: "Android",
+    technologies: ["Android", "Java"],
+    thumbnail: "/projects/aurex-music-app.png",
+    screenshots: [],
+    github: "",
+    demo: "/aurex",
+    status: "Completed",
+    featured: false,
+  },
+  {
     id: "jarvis-ai-assistant",
     name: "Jarvis AI Assistant",
     description:
@@ -38,23 +54,6 @@ export const projects = [
     featured: false,
   },
   {
-    id: "aurex-music-app",
-    name: "Aurex Music App",
-    description:
-      "An online music streaming app — stream music, download tracks for offline listening, explore trending songs, and create Joint Rooms for a shared experience.",
-    details:
-      "Aurex is an Android music streaming application that lets you stream music online, download tracks for offline listening, explore trending songs, and create custom Joint Rooms to connect multiple devices for a shared listening experience.",
-    category: "Android",
-    technologies: ["Android", "Java"],
-    thumbnail: "/projects/aurex-music-app.png",
-    screenshots: [],
-    github: "",
-    // Opens the dedicated Aurex landing & download page within this portfolio
-    demo: "/aurex",
-    status: "Completed",
-    featured: false,
-  },
-  {
     id: "fitness-coach-bot",
     name: "Fitness Coach Telegram Bot",
     description:
@@ -66,6 +65,22 @@ export const projects = [
     thumbnail: "/projects/fitness-coach-bot.png",
     screenshots: [],
     github: "https://github.com/ashishmauryapoma/fitness_coach",
+    demo: "",
+    status: "Completed",
+    featured: false,
+  },
+  {
+    id: "diet-tracker-bot",
+    name: "Diet Tracker Bot",
+    description:
+      "A Telegram bot that uses AI to log food and water intake, analyse nutrition, and track daily diet goals via Google Sheets.",
+    details:
+      "Diet Tracker Bot lets you log meals and water directly through Telegram chat. Send a food description in plain text and the bot uses an AI model (Groq LLM) to extract nutritional data — calories, protein, carbs, fat, and fibre — then saves it to Google Sheets. Water intake is classified intelligently using the same AI, handling typos and multilingual inputs (e.g. 'pani'). Use /goal to view daily progress with visual progress bars, /today to see everything logged, and /analyze for an AI summary of your diet. Daily water reminders are scheduled automatically. Deployed on Render.",
+    category: "AI",
+    technologies: ["Python", "Telegram Bot API", "Google Sheets API", "AI / LLM Integration"],
+    thumbnail: "/projects/diet-tracker-bot.png",
+    screenshots: [],
+    github: "https://github.com/ashishmauryapoma/diet_tracker_bot",
     demo: "",
     status: "Completed",
     featured: false,
