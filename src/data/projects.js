@@ -41,9 +41,9 @@ export const projects = [
     id: "aurex-music-app",
     name: "Aurex Music App",
     description:
-      "A clean, fast Android music player built for uninterrupted listening with a minimal, distraction-free interface.",
+      "An online music streaming app — stream music, download tracks for offline listening, explore trending songs, and create Joint Rooms for a shared experience.",
     details:
-      "Aurex is an Android music player that prioritises simplicity and speed. It provides a clean playback interface, local music library browsing, and a modern dark UI designed for comfortable listening sessions.",
+      "Aurex is an Android music streaming application that lets you stream music online, download tracks for offline listening, explore trending songs, and create custom Joint Rooms to connect multiple devices for a shared listening experience.",
     category: "Android",
     technologies: ["Android", "Java"],
     thumbnail: "",

@@ -4,9 +4,10 @@ import {
   ArrowLeft,
   Download,
   Music,
-  Library,
-  Palette,
-  Zap,
+  Radio,
+  Users,
+  TrendingUp,
+  Compass,
   ChevronDown,
   ChevronUp,
   Smartphone,
@@ -54,7 +55,15 @@ const styles = {
 };
 
 // ─── Feature icon map ─────────────────────────────────────────────────────────
-const featureIcons = { music: Music, library: Library, palette: Palette, zap: Zap };
+const featureIcons = {
+  radio: Radio,
+  download: Download,
+  users: Users,
+  trending: TrendingUp,
+  compass: Compass,
+  // legacy keys kept as fallbacks
+  music: Music,
+};
 
 // ─── Reusable animated reveal ─────────────────────────────────────────────────
 function Reveal({ children, delay = 0, className }) {
@@ -775,6 +784,9 @@ function DownloadSection() {
 
 // ─── About ────────────────────────────────────────────────────────────────────
 function AboutSection() {
+  const { about } = aurexConfig;
+  const paragraphs = Array.isArray(about) ? about : [about];
+
   return (
     <section
       style={{
@@ -803,17 +815,18 @@ function AboutSection() {
             fontWeight: 700,
             letterSpacing: "-0.02em",
             color: "#F8FAFC",
-            marginBottom: "1.25rem",
+            marginBottom: "1.5rem",
           }}
         >
           About Aurex
         </h2>
-        <p style={{ color: "#94A3B8", lineHeight: 1.75, fontSize: "1rem", maxWidth: 580, margin: "0 auto" }}>
-          Aurex is a personal project by{" "}
-          <span style={{ color: A.lavender }}>Ashish Maurya</span> — a student developer who wanted
-          a no-frills music player that just works. Built as a practical exercise in Android development,
-          Aurex prioritises simplicity, speed, and a clean listening experience over feature bloat.
-        </p>
+        <div style={{ maxWidth: 580, margin: "0 auto", display: "flex", flexDirection: "column", gap: "1rem" }}>
+          {paragraphs.map((p, i) => (
+            <p key={i} style={{ color: "#94A3B8", lineHeight: 1.75, fontSize: "1rem" }}>
+              {p}
+            </p>
+          ))}
+        </div>
       </Reveal>
     </section>
   );

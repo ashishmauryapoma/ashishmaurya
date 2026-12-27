@@ -7,7 +7,7 @@ export const aurexConfig = {
   name: "Aurex",
   tagline: "Your Music. Your World. Your Aurex.",
   description:
-    "A clean, fast Android music player built for uninterrupted listening. Aurex keeps your music front and centre with a minimal, distraction-free interface.",
+    "Stream music online, discover trending tracks, download songs for offline listening, and create Joint Rooms to share the experience across multiple devices.",
   version: "1.0.0",
 
   download: {
@@ -36,49 +36,75 @@ export const aurexConfig = {
   // Example: "/projects/aurex/screen-home.png"
   screenshots: [],
 
+  // icon keys: radio | download | users | trending | compass | music
   features: [
     {
-      icon: "music",
-      title: "Clean Playback Interface",
-      description: "A distraction-free player that keeps your music in focus.",
+      icon: "radio",
+      title: "Online Music Streaming",
+      description:
+        "Stream your favourite music online and enjoy a seamless, uninterrupted listening experience.",
     },
     {
-      icon: "library",
-      title: "Music Library",
-      description: "Browse and manage your local music collection with ease.",
+      icon: "download",
+      title: "Offline Downloads",
+      description:
+        "Download available tracks and listen to your favourite music even without an internet connection.",
     },
     {
-      icon: "palette",
-      title: "Minimal Design",
-      description: "A modern, dark interface designed for comfortable listening sessions.",
+      icon: "users",
+      title: "Joint Rooms",
+      description:
+        "Create a custom Joint Room and connect multiple devices for a shared, synchronised listening experience.",
     },
     {
-      icon: "zap",
-      title: "Lightweight & Fast",
-      description: "Built for performance — launches quickly and stays out of your way.",
+      icon: "trending",
+      title: "Trending Music",
+      description:
+        "Explore what's popular right now — discover trending songs and stay up to date with the latest hits.",
     },
+    {
+      icon: "compass",
+      title: "Music Discovery",
+      description:
+        "Find new tracks and explore music that matches your taste through Aurex's discovery features.",
+    },
+  ],
+
+  // about.text supports multiple paragraphs as an array.
+  about: [
+    "Aurex is more than just a music player — it's a place to discover, stream, and experience music together.",
+    "Explore trending tracks, enjoy your favourite music online, download songs for offline listening, and create custom Joint Rooms to connect multiple devices for a shared listening experience.",
+    "Whether you're discovering something new or listening together with friends, Aurex brings your music experience closer.",
   ],
 
   faq: [
     {
+      q: "What is Aurex?",
+      a: "Aurex is an online music streaming application where you can explore trending songs, stream music, download tracks for offline listening, and enjoy music together through custom Joint Rooms.",
+    },
+    {
+      q: "Can I download music in Aurex?",
+      a: "Yes. Aurex allows you to download available music so you can listen to it later without needing an active internet connection.",
+    },
+    {
+      q: "What are Joint Rooms?",
+      a: "Joint Rooms let you create a custom listening room and connect multiple devices for a shared music experience.",
+    },
+    {
+      q: "Can I explore trending songs?",
+      a: "Yes. Aurex includes a trending music section where you can discover popular songs.",
+    },
+    {
       q: "Is Aurex free?",
-      a: "Yes. Aurex is completely free to download and use.",
+      a: "Aurex is currently available as a free Android application.",
     },
     {
-      q: "What Android version does Aurex require?",
-      a: "Aurex requires Android 8.0 (Oreo) or higher.",
+      q: "Which Android versions are supported?",
+      a: "Aurex requires Android 8.0 or higher, subject to the application's actual compatibility.",
     },
     {
-      q: "Does Aurex need internet access?",
-      a: "No. Aurex works with your locally stored music files and does not require an internet connection.",
-    },
-    {
-      q: "Is the APK safe to install?",
-      a: "Aurex is an independently developed app distributed via GitHub Releases, outside the Google Play Store. You will need to allow installation from unknown sources in your Android settings.",
-    },
-    {
-      q: "Where do I report a bug or give feedback?",
-      a: "You can reach out via the portfolio contact section or open an issue on GitHub.",
+      q: "Where can I download Aurex?",
+      a: "You can download the latest Aurex APK directly from the official Aurex download page on this website.",
     },
   ],
 };
