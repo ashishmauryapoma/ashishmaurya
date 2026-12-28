@@ -159,24 +159,21 @@ function Hero({ onDownload }) {
         textAlign: "center",
       }}
     >
-      {/* App icon placeholder */}
+      {/* App icon */}
       <Reveal>
-        <div
+        <img
+          src="/aurex-logo.png"
+          alt="Aurex logo"
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
             width: 88,
             height: 88,
             borderRadius: "1.5rem",
-            background: `linear-gradient(135deg, ${A.purple}, ${A.pink})`,
+            objectFit: "contain",
             boxShadow: A.glow,
             marginBottom: "2rem",
+            display: "inline-block",
           }}
-          aria-hidden="true"
-        >
-          <Music size={40} color="#fff" />
-        </div>
+        />
       </Reveal>
 
       <Reveal delay={0.07}>
