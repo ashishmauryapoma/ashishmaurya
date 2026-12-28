@@ -4,8 +4,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/aurex", "destination": "/index.html" },
-    { "source": "/aurex/(.*)", "destination": "/index.html" }
+    { "source": "/aurex", "destination": "/aurex.html" },
+    { "source": "/aurex/(.*)", "destination": "/aurex.html" }
   ],
   "headers": [
     {
