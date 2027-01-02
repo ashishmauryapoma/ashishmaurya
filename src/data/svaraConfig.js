@@ -34,7 +34,11 @@ export const svaraConfig = {
 
   // Add actual SVARA screenshot paths here once assets are provided.
   // Example: "/projects/svara/screen-home.webp"
-  screenshots: [],
+  screenshots: [
+    "/projects/svara/screenshot-player.webp",
+    "/projects/svara/screenshot-playlist.webp",
+    "/projects/svara/screenshot-library.webp",
+  ],
 
   // icon keys: radio | download | list | music | compass | library | player
   features: [

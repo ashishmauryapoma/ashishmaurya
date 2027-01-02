@@ -237,7 +237,7 @@ function SvaraNav({ onBack }) {
         >
           {/* Logo image */}
           <img
-            src="/svara-logo.png"
+            src="/projects/svara/svara-app-logo.webp"
             alt="SVARA logo"
             style={{
               width: 32,
@@ -525,7 +525,7 @@ function Hero() {
           }}
         >
           <img
-            src="/svara-logo.png"
+            src="/projects/svara/svara-app-logo.webp"
             alt="SVARA application logo"
             style={{
               width: 72,
@@ -1200,7 +1200,7 @@ function DownloadSection() {
               }}
             >
               <img
-                src="/svara-logo.png"
+                src="/projects/svara/svara-app-logo.webp"
                 alt="SVARA"
                 style={{ width: 40, height: 40, borderRadius: "0.75rem", objectFit: "contain" }}
                 onError={(e) => {
@@ -1575,7 +1575,7 @@ function SvaraFooter({ onBack }) {
         >
           <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
             <img
-              src="/svara-logo.png"
+              src="/projects/svara/svara-app-logo.webp"
               alt="SVARA logo"
               style={{
                 width: 30,
