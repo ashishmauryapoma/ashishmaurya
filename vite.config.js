@@ -15,6 +15,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, "index.html"),
         aurex: resolve(import.meta.dirname, "aurex.html"),
+        svara: resolve(import.meta.dirname, "svara.html"),
       },
       output: {
         // Split heavy vendor libraries into their own cacheable chunks.

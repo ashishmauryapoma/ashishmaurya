@@ -22,18 +22,18 @@ export const projects = [
     featured: false,
   },
   {
-    id: "aurex-music-app",
-    name: "Aurex Music App",
+    id: "svara-music-app",
+    name: "SVARA Music App",
     description:
-      "An online music streaming app — stream music, download tracks for offline listening, explore trending songs, and create Joint Rooms for a shared experience.",
+      "A modern Android music application — stream music online, discover artists and albums, create playlists and download tracks for offline listening.",
     details:
-      "Aurex is an Android music streaming application that lets you stream music online, download tracks for offline listening, explore trending songs, and create custom Joint Rooms to connect multiple devices for a shared listening experience.",
+      "SVARA is an Android music application designed for a clean, smooth and enjoyable listening experience. Stream music online, explore artists and albums, create personal playlists, download supported tracks for offline listening, and manage your music library — all in a modern, distraction-free interface.",
     category: "Android",
     technologies: ["Android", "Java"],
     thumbnail: "/projects/aurex-music-app.png",
     screenshots: [],
     github: "",
-    demo: "/aurex",
+    demo: "/svara",
     status: "Completed",
     featured: false,
   },
