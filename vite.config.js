@@ -10,11 +10,8 @@ export default defineConfig({
     sourcemap: false,
     chunkSizeWarningLimit: 700,
     rollupOptions: {
-      // Register aurex.html as a second entry so Vite emits it to dist/
-      // with the same hashed asset references as index.html.
       input: {
         main: resolve(import.meta.dirname, "index.html"),
-        aurex: resolve(import.meta.dirname, "aurex.html"),
         svara: resolve(import.meta.dirname, "svara.html"),
       },
       output: {
