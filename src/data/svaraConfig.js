@@ -8,26 +8,18 @@ export const svaraConfig = {
   tagline: "Your Music. Uninterrupted.",
   description:
     "Discover music, explore your favourite artists, create playlists and enjoy your favourite tracks with a smooth and distraction-free listening experience.",
-  version: "1.0.0",
+
+  // Version, APK size and release date are fetched live from GitHub Releases
+  // via useSvaraRelease.js — do not hardcode them here.
 
   download: {
     // Set to false to show a "Coming Soon" state instead of the download button.
     available: true,
 
-    // APK is hosted on GitHub Releases — do not change this to a local path.
-    // To publish a new version, upload the APK to a new GitHub Release and
-    // update this URL along with version, size, and releaseDate below.
+    // Permanent latest-release URL — never change this to a version-pinned URL.
     path: "https://github.com/ashishmauryapoma/svara-releases/releases/latest/download/SVARA.apk",
 
-    // The filename shown/used for the download.
-    filename: "Svara.apk",
-
-    size: "~62 MB",
-    releaseDate: "2025",
-
-    // Optional SHA-256 checksum — leave empty unless independently verified.
-    sha256: "",
-
+    filename: "SVARA.apk",
     minAndroid: "Android 8.0+",
   },
 

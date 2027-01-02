@@ -19,15 +19,19 @@ import {
   X,
   ExternalLink,
   AlertCircle,
+  RefreshCw,
+  Tag,
+  Sparkles,
 } from "lucide-react";
 import { svaraConfig } from "../data/svaraConfig.js";
 import { social } from "../data/social.js";
 import { getSocialIcon } from "../utils/BrandIcons.jsx";
+import { useSvaraRelease } from "../hooks/useSvaraRelease.js";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const LOGO = "/projects/svara/svara-app-logo.webp";
 const PORTFOLIO_URL = "https://ashishmauryapoma.vercel.app";
-const RELEASES_URL = "https://github.com/ashishmauryapoma/ashishmaurya/releases";
+const RELEASES_URL = "https://github.com/ashishmauryapoma/svara-releases/releases";
 
 const NAV_LINKS = [
   { label: "Home", id: "svara-home" },
@@ -286,6 +290,27 @@ const styles = `
   .sv-eq i{animation:none}
   .sv-root *{transition:none!important}
 }
+
+/* ── Dynamic release info ───────────────────────────────────────────────── */
+/* Skeleton shimmer */
+@keyframes sv-shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+.sv-skel{border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.07) 25%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.07) 75%);
+  background-size:800px 100%;animation:sv-shimmer 1.4s infinite linear}
+/* Stale badge */
+.sv-stale{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;color:var(--muted);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;
+  padding:.2rem .65rem;margin-left:.5rem;vertical-align:middle}
+/* What's New block */
+.sv-whatsnew{margin-top:1.75rem;padding:1.25rem 1.4rem;background:rgba(5,9,18,.55);
+  border:1px solid var(--line);border-radius:18px}
+.sv-whatsnew-head{display:flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:.9rem}
+.sv-whatsnew-body{color:var(--soft);font-size:.875rem;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.sv-whatsnew-body:empty::before{content:"No release notes provided.";color:var(--muted)}
+/* Error / offline state inside download section */
+.sv-dl-error{display:flex;align-items:flex-start;gap:.65rem;padding:.9rem 1rem;border-radius:14px;
+  background:rgba(255,160,60,.07);border:1px solid rgba(255,160,60,.2);color:var(--soft);font-size:.82rem;line-height:1.6}
+.sv-dl-error svg{flex-shrink:0;margin-top:2px;color:#FFA03C}
 `;
 
 // ─── Shared pieces ────────────────────────────────────────────────────────────
@@ -342,9 +367,10 @@ function Phone({ src, alt, eager = false }) {
   );
 }
 
-// Primary download action. Uses the existing path and availability flag.
-function DownloadButton({ label, iconSize = 18 }) {
+// Primary download action — url always defaults to the permanent latest URL.
+function DownloadButton({ label, iconSize = 18, url }) {
   const { download } = svaraConfig;
+  const href = url || download.path;
   if (!download.available) {
     return (
       <button type="button" disabled className="sv-btn sv-btn-soon">
@@ -354,7 +380,7 @@ function DownloadButton({ label, iconSize = 18 }) {
     );
   }
   return (
-    <a href={download.path} target="_blank" rel="noopener noreferrer" className="sv-btn sv-btn-primary">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="sv-btn sv-btn-primary">
       <Download size={iconSize} />
       {label}
     </a>
@@ -452,12 +478,20 @@ function SvaraNav({ onBack }) {
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 function Hero() {
-  const { name, tagline, description, version, download } = svaraConfig;
+  const { name, tagline, description, download } = svaraConfig;
+  const release = useSvaraRelease();
   const shots = getShots();
   const find = (key, i) => shots.find((s) => s.key === key) || shots[i];
   const front = find("player", 0);
   const left = find("library", 1);
   const right = find("playlist", 2);
+
+  // Build version badge text from live data, fall back gracefully while loading
+  const versionText = release.version
+    ? `${release.version}${release.date ? ` · Released ${release.date}` : ""}${download.minAndroid ? ` · ${download.minAndroid}` : ""}`
+    : release.status === "loading"
+    ? "Loading release info…"
+    : download.minAndroid || "";
 
   return (
     <section id="svara-home" className="sv-hero">
@@ -481,11 +515,7 @@ function Hero() {
             ))}
           </div>
 
-          <p className="sv-meta">
-            v{version}
-            {download.releaseDate && ` · Released ${download.releaseDate}`}
-            {download.minAndroid && ` · ${download.minAndroid}`}
-          </p>
+          <p className="sv-meta">{versionText}</p>
         </div>
 
         <div className="sv-stage">
@@ -604,31 +634,72 @@ function Screenshots() {
 
 // ─── Download ─────────────────────────────────────────────────────────────────
 function DownloadSection() {
-  const { download, version, name } = svaraConfig;
+  const { download, name } = svaraConfig;
+  const release = useSvaraRelease();
+  const loading = release.status === "loading";
+  const hasError = release.status === "error";
+
+  // Skeleton pill for a single loading fact
+  function Skel({ w = 80 }) {
+    return <span className="sv-skel" style={{ display: "inline-block", width: w, height: 14 }} aria-hidden="true" />;
+  }
+
   const facts = [
-    { icon: Smartphone, label: "Version", value: version },
-    { icon: HardDrive, label: "Size", value: download.size },
-    { icon: Clock, label: "Release", value: download.releaseDate },
-    { icon: Info, label: "Requires", value: download.minAndroid },
+    {
+      icon: Tag,
+      label: "Version",
+      value: loading ? <Skel w={64} /> : release.version ?? "—",
+    },
+    {
+      icon: HardDrive,
+      label: "Size",
+      value: loading ? <Skel w={52} /> : release.size ?? "—",
+    },
+    {
+      icon: Clock,
+      label: "Release",
+      value: loading ? <Skel w={96} /> : release.date ?? "—",
+    },
+    {
+      icon: Smartphone,
+      label: "Requires",
+      value: download.minAndroid,
+    },
   ].filter((f) => f.value);
 
   return (
     <section id="svara-download" className="sv-wrap sv-section">
       <Reveal className="sv-download">
+        {/* ── Left column: heading, app identity, button ── */}
         <div>
           <h2 className="sv-h2">Your Music Starts Here.</h2>
-          <p className="sv-sub">Get {name} on your Android device and experience music your way.</p>
+          <p className="sv-sub">
+            Get {name} on your Android device and experience music your way.
+          </p>
 
           <div className="sv-app">
             <Logo size={64} />
             <div>
-              <strong>{name}</strong>
+              <strong>
+                {name}
+                {release.version && (
+                  <span style={{ fontWeight: 400, color: "var(--soft)", marginLeft: ".5rem", fontSize: ".85em" }}>
+                    {release.version}
+                  </span>
+                )}
+                {release.stale && (
+                  <span className="sv-stale" title="Could not refresh — showing cached information">
+                    <RefreshCw size={10} />
+                    cached
+                  </span>
+                )}
+              </strong>
               <small>Music Streaming & Player · Android</small>
             </div>
           </div>
 
           <div className="sv-actions">
-            <DownloadButton label="Download SVARA APK" iconSize={19} />
+            <DownloadButton label="Download SVARA APK" iconSize={19} url={release.apkUrl} />
           </div>
 
           {download.available ? (
@@ -642,10 +713,40 @@ function DownloadSection() {
           ) : (
             <p className="sv-hosted">The APK will be available here when the release is ready.</p>
           )}
+
+          {/* What's New */}
+          {(loading || release.notes) && (
+            <div className="sv-whatsnew">
+              <p className="sv-whatsnew-head">
+                <Sparkles size={13} />
+                What's New
+              </p>
+              {loading ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: ".6rem" }}>
+                  {[90, 75, 82, 60].map((w, i) => (
+                    <span key={i} className="sv-skel" style={{ display: "block", width: `${w}%`, height: 12 }} aria-hidden="true" />
+                  ))}
+                </div>
+              ) : (
+                <p className="sv-whatsnew-body">{release.notes}</p>
+              )}
+            </div>
+          )}
         </div>
 
+        {/* ── Right column: metadata facts + install notice ── */}
         <div>
-          <div className="sv-facts">
+          {hasError && (
+            <div className="sv-dl-error" style={{ marginBottom: "1rem" }}>
+              <AlertCircle size={16} />
+              <span>
+                Release information could not be loaded right now. The download button still works — it always
+                points to the latest published APK.
+              </span>
+            </div>
+          )}
+
+          <div className="sv-facts" aria-busy={loading} aria-label="Release details">
             {facts.map(({ icon: Icon, label, value }) => (
               <div key={label} className="sv-fact">
                 <Icon size={16} />
@@ -654,6 +755,7 @@ function DownloadSection() {
               </div>
             ))}
           </div>
+
           <div className="sv-note">
             <Info size={15} />
             <p>
