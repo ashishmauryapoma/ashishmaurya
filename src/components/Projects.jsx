@@ -38,7 +38,7 @@ function Thumbnail({ project, className }) {
   return (
     <img
       src={project.thumbnail}
-      alt={`${project.name} thumbnail`}
+      alt={project.thumbnailAlt ?? `${project.name} thumbnail`}
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}

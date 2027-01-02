@@ -25,12 +25,13 @@ export const projects = [
     id: "svara-music-app",
     name: "SVARA Music App",
     description:
-      "A modern Android music application — stream music online, discover artists and albums, create playlists and download tracks for offline listening.",
+      "SVARA is a modern music application designed to make discovering and enjoying music simple. Explore music, discover artists and albums, create playlists, download supported tracks and enjoy your favourite music through a clean and intuitive interface.",
     details:
       "SVARA is an Android music application designed for a clean, smooth and enjoyable listening experience. Stream music online, explore artists and albums, create personal playlists, download supported tracks for offline listening, and manage your music library — all in a modern, distraction-free interface.",
     category: "Android",
     technologies: ["Android", "Java"],
-    thumbnail: "/projects/aurex-music-app.png",
+    thumbnail: "/projects/svara-music-app.webp",
+    thumbnailAlt: "SVARA Music Application Showcase",
     screenshots: [],
     github: "",
     demo: "/svara",
