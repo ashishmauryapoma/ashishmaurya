@@ -32,6 +32,18 @@ export const projects = [
     technologies: ["Android", "Java"],
     thumbnail: "/projects/svara-music-app.webp",
     thumbnailAlt: "SVARA Music Application Showcase",
+    // App logo shown in the modal header
+    logo: "/projects/svara/svara-app-logo.webp",
+    // Screenshot gallery rendered inside the project modal
+    screenshotGallery: {
+      heading: "Explore the SVARA Experience",
+      subtitle: "Take a closer look at the interface designed around your music.",
+      items: [
+        { src: "/projects/svara/screenshot-player.webp",   alt: "SVARA Music Player",   label: "Music Player"   },
+        { src: "/projects/svara/screenshot-playlist.webp", alt: "SVARA Playlists",       label: "Playlists"      },
+        { src: "/projects/svara/screenshot-library.webp",  alt: "SVARA Music Library",   label: "Music Library"  },
+      ],
+    },
     screenshots: [],
     github: "",
     demo: "/svara",

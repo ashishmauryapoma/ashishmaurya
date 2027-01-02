@@ -173,6 +173,84 @@ function ProjectCard({ project, onOpen, featured }) {
   );
 }
 
+// ─── Screenshot gallery — used inside ProjectModal for projects that supply
+//     a `screenshotGallery` object. Other projects are completely unaffected.
+function ScreenshotGallery({ gallery, projectName }) {
+  const [failedSet, setFailedSet] = useState(new Set());
+  const markFailed = (src) => setFailedSet((prev) => new Set([...prev, src]));
+
+  return (
+    <div className="mt-8">
+      {/* Section heading */}
+      <p className="eyebrow mb-1">{gallery.heading}</p>
+      <p className="mb-5 text-sm text-muted">{gallery.subtitle}</p>
+
+      {/* Phone-frame grid — 3 columns on sm+, single column stacked on mobile */}
+      <div
+        className="grid gap-4"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}
+      >
+        {gallery.items.map((item) => {
+          const failed = failedSet.has(item.src);
+          return (
+            <div key={item.src} className="flex flex-col items-center gap-2">
+              {/* Phone frame */}
+              <div
+                className="group relative w-full overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-bg transition duration-300 hover:border-accent/40 hover:shadow-glow"
+                style={{ aspectRatio: "9 / 19.5" }}
+              >
+                {/* Top notch */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-1/2 top-2 z-10 h-2 w-12 -translate-x-1/2 rounded-full bg-black/60"
+                />
+
+                {failed ? (
+                  /* Fallback placeholder — clean, no broken icon */
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-surface px-4">
+                    <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center">
+                      <Folder size={20} className="text-accent/50" />
+                    </div>
+                    <div className="space-y-1.5 w-full">
+                      {[80, 60, 70].map((w, i) => (
+                        <div
+                          key={i}
+                          className="h-1.5 rounded-full bg-white/[0.07] mx-auto"
+                          style={{ width: `${w}%` }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => markFailed(item.src)}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+                  />
+                )}
+
+                {/* Subtle overlay gradient at bottom for polish */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/30 to-transparent"
+                />
+              </div>
+
+              {/* Label below frame */}
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted/70">
+                {item.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function ProjectModal({ project, onClose }) {
   const { enabled } = useMotion();
   const closeRef = useRef(null);
@@ -189,6 +267,8 @@ function ProjectModal({ project, onClose }) {
       prevActive?.focus?.();
     };
   }, [onClose]);
+
+  const gallery = project.screenshotGallery;
 
   return (
     <motion.div
@@ -219,12 +299,43 @@ function ProjectModal({ project, onClose }) {
           <X size={20} />
         </button>
 
-        <Meta project={project} />
-        <h3 id="project-modal-title" className="mt-3 pr-10 text-2xl font-semibold text-ink">
-          {project.name}
-        </h3>
+        {/* App logo + title row — only shown when project supplies a logo */}
+        {hasText(project.logo) ? (
+          <div className="mb-4 flex items-center gap-3">
+            <img
+              src={project.logo}
+              alt="SVARA App Logo"
+              loading="eager"
+              decoding="async"
+              width={48}
+              height={48}
+              className="h-12 w-12 flex-shrink-0 rounded-xl border border-white/[0.08] object-contain"
+              style={{ background: "rgba(255,255,255,0.03)" }}
+            />
+            <div>
+              <Meta project={project} />
+              <h3 id="project-modal-title" className="mt-1 pr-10 text-2xl font-semibold text-ink">
+                {project.name}
+              </h3>
+            </div>
+          </div>
+        ) : (
+          <>
+            <Meta project={project} />
+            <h3 id="project-modal-title" className="mt-3 pr-10 text-2xl font-semibold text-ink">
+              {project.name}
+            </h3>
+          </>
+        )}
+
         <p className="mt-3 leading-relaxed text-muted">{project.details || project.description}</p>
 
+        {/* Screenshot gallery — rendered when screenshotGallery is populated */}
+        {gallery?.items?.length > 0 && (
+          <ScreenshotGallery gallery={gallery} projectName={project.name} />
+        )}
+
+        {/* Legacy flat screenshots array (other projects) */}
         {project.screenshots?.length > 0 && (
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {project.screenshots.map((src, i) => (
