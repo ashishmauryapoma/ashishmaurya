@@ -17,8 +17,7 @@ export const svaraConfig = {
     // APK is hosted on GitHub Releases — do not change this to a local path.
     // To publish a new version, upload the APK to a new GitHub Release and
     // update this URL along with version, size, and releaseDate below.
-    // ⚠️  PLACEHOLDER — replace with the actual SVARA GitHub Release URL before publishing.
-    path: "https://github.com/ashishmauryapoma/ashishmaurya/releases/download/svara-v1.0.0/Svara.apk",
+    path: "https://github.com/ashishmauryapoma/svara-releases/releases/latest/download/SVARA.apk",
 
     // The filename shown/used for the download.
     filename: "Svara.apk",
